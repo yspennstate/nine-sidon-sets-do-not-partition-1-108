@@ -11,3 +11,5 @@ We prove that the integer interval [108] = {1,...,108} admits no partition into 
 - `paper/main.pdf`, `paper/main.tex`: the paper.
 - `check/`: the enumeration of 12- and 13-element Sidon subsets of [108], the exact clique computations, the ordered-prefix search, and their logs.
 - `check/independent/`: separately written programs that recompute the low-weight sets, the maximum clique savings and the 13-element Sidon sets.
+
+DOI: [10.5281/zenodo.25182690](https://doi.org/10.5281/zenodo.25182690)
