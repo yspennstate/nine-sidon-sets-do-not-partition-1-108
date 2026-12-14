@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cL}{\mathcal{L}}
+
+\title{Nine Sidon sets do not partition $\{1,\ldots,108\}$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the integer interval $[108]=\{1,\ldots,108\}$ admits no partition into nine Sidon sets of size~$12$, answering in the negative a question of Rold\'an-Pensado, Raggi, and Garibay. In fact, $[108]$ admits no partition into nine Sidon sets of arbitrary sizes (allowing empty classes). This improves the upper bound on the nine-color Sidon--Ramsey number to $103 \le \SR(9) \le 108$ and establishes $H(9,12) \ge 109$ for disjoint Golomb rulers. Although a fractional tiling of $[108]$ by $12$-element Sidon sets precludes any contradiction from uniform point-weight lower bounds on individual classes, combining the piecewise-linear point weight $w(x)=\max\{45-x,0,x-64\}$ with an exact maximum-weight clique computation on the disjointness graph of low-weight $12$-element Sidon sets yields a strict obstruction in the equal-size case ($9\cdot 241 - 188 = 1981 > 1980$) and, together with elementary span-based weight bounds and the classification of $13$-element Sidon subsets, rules out all remaining class-size profiles.
+\end{abstract}
+
+\section{Introduction}
+
+Write $[n]=\{1,\ldots,n\}$. A set $S$ of integers is a \emph{Sidon set} (or \emph{Golomb ruler}) if all pairwise sums $a+b$ with $a,b\in S$ and $a\le b$ are distinct. Note that diagonal sums $a+a$ are included, so for example $\{1,2,3\}$ is not Sidon because $1+3=2+2$. Sidon sets originate in harmonic analysis~\cite{Sidon1932} and additive number theory~\cite{ErdosTuran1941}.
+
+For a positive integer $k$, the \emph{Sidon--Ramsey number} $\SR(k)$ is the smallest integer $n$ such that $[n]$ cannot be partitioned into $k$ Sidon sets (equivalently, $[n]$ admits no $k$-coloring in which every color class is a Sidon set, with empty color classes permitted). Early exact values $\SR(1),\ldots,\SR(5)$ were determined by Liang, Li, Xiu, and Xu~\cite{LLXX2013} (see also~\cite{XLL2018}). Asymptotic bounds of the form $\SR(k) = k^2 + O(k^{3/2})$ were proved by Espinosa-Garc\'\i a, Montejano, Rold\'an-Pensado, and Su\'arez~\cite{EMRS2024}, and exact values for $\SR(6)$ and $\SR(7)$ together with $81 \le \SR(8) \le 86$ and $97 \le \SR(9) \le 111$ were established by Espinosa-Garc\'\i a and Pellicer~\cite{EP2026}.
+
+Recently, Rold\'an-Pensado, Raggi, and Garibay~\cite{RRG2026} improved the bounds for $8 \le k \le 20$, obtaining in particular
+\[
+ 103 \le \SR(9) \le 109.
+\]
+Their upper bound $\SR(9) \le 109$ classifies the six $13$-element Sidon subsets of $[109]$ and rules out completing a partition from their complements using integer point weights. In~\cite[Section~4.6]{RRG2026}, they observe that the linear-programming point-weight method cannot descend to $[108]$: among the $1{,}213{,}118$ twelve-element Sidon subsets of $[108]$, there is an explicit fractional tiling assigning nonnegative rational weights $y_S$ to $108$ such sets so that $\sum_{S\ni x} y_S = 1$ for every $x \in [108]$ and consequently $\sum_S y_S = 9$. For any point weight function $w:[108]\to\mathbb{R}$,
+\[
+ \sum_S y_S w(S) = \sum_{x\in[108]} w(x) \sum_{S\ni x} y_S = w([108]),
+\]
+so any uniform lower bound $w(S) \ge L$ over all $12$-element Sidon subsets $S\subseteq[108]$ must satisfy $9L \le w([108])$, precluding a strict contradiction from individual class weights alone. Accordingly, they ask in~\cite[Section~7, Problem~2]{RRG2026} whether $[108]$ can be partitioned into nine $12$-element Sidon sets, noting that excluding such a partition requires an argument that uses integrality. For eight classes, a computer-assisted proof that $\SR(8)=83$ has been proposed in a contribution to the verification repository of~\cite{RRG2026}; see~\cite{Stevens2026}.
+
+A closely related problem arises in the theory of disjoint Golomb rulers~\cite{Shearer1998,XFL2014,XXFL2024}. In the notation of Xiu, Fan, and Liang~\cite{XFL2014}, an $(I,J,n)$-DGR is a family of $I$ pairwise disjoint $J$-element Sidon subsets of $[n]$, and $H(I,J)$ is the least positive integer $n$ admitting an $(I,J,n)$-DGR. An $(I,J,IJ)$-DGR is called \emph{regular}, and $\tau(J)$ denotes the least integer such that $H(I,J)=IJ$ for all $I\ge\tau(J)$. In~\cite[Tables~II and~III]{XFL2014}, Xiu, Fan, and Liang obtained the upper bound $H(9,12) \le 115$ and the range $\tau(12) \in \{9,10,11\}$.
+
+Our main result settles Problem~2 of~\cite{RRG2026} in the negative and rules out all nine-class Sidon partitions of $[108]$ regardless of class sizes.
+
+\begin{theorem}\label{thm:main}
+There is no partition of $[108]$ into nine Sidon sets of size~$12$. More generally, there is no partition of $[108]$ into nine Sidon sets of arbitrary sizes (allowing empty classes).
+\end{theorem}
+
+\begin{corollary}\label{cor:bounds}
+We have $103 \le \SR(9) \le 108$, $109 \le H(9,12) \le 115$, and $\tau(12) \in \{10,11\}$.
+\end{corollary}
+
+\begin{proof}
+The upper bound $\SR(9) \le 108$ follows immediately from Theorem~\ref{thm:main}, while $103 \le \SR(9)$ is proved in~\cite{RRG2026}. Since $9\cdot 12 = 108$, the nonexistence of nine pairwise disjoint $12$-element Sidon subsets of $[108]$ gives $H(9,12) \ge 109$, while $H(9,12) \le 115$ and $9 \le \tau(12) \le 11$ are established in~\cite[Tables~II and~III]{XFL2014}; since $H(9,12) > 9\cdot 12$, we obtain $\tau(12) \ge 10$.
+\end{proof}
+
+To bypass the fractional-tiling obstruction while keeping the finite search small and easily reproducible, we combine a simple piecewise-linear point weight $w(x)=\max\{45-x,0,x-64\}$ with an integrality constraint on disjoint low-weight classes. Fixing a threshold $T$, any class of weight strictly below $T$ yields a positive saving $T-w(S)$, and the low-weight classes in any disjoint collection form a clique in the disjointness graph. Bounding the maximum total clique saving $M(U,T)$ in this small graph forces a lower bound $kT - M(U,T)$ on the total weight of any $k$ pairwise disjoint $12$-element Sidon subsets of $U \subseteq [108]$. In the equal-size case ($U=[108]$, $k=9$, $T=241$), only $1{,}860$ of the $1{,}213{,}118$ twelve-element Sidon sets have positive saving, and their maximum clique saving is $188$, forcing total weight at least $9\cdot 241 - 188 = 1981 > 1980 = w([108])$. A short case analysis over the four $13$-element Sidon subsets of $[108]$, together with elementary span-based lower bounds on $10$-, $11$-, and $12$-element Sidon sets, reduces all arbitrary-size partitions to three additional small clique computations.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:clique} proves the sum--difference equivalence, introduces the weight function $w$ and the clique-saving lower bound (Lemma~\ref{lem:pack}), and disposes of the equal-size case. Section~\ref{sec:sizes} treats arbitrary class sizes via elementary span bounds and the classification of $13$-element Sidon subsets of $[108]$. Section~\ref{sec:finite} gives the exact finite algorithms, proves the soundness of all pruning bounds, reports the full clique counts and attaining witnesses, and describes a second, graph-free verification by ordered-prefix exact cover.
+
+\section{Weights and the clique-saving bound}\label{sec:clique}
+
+We begin with the standard characterization of Sidon sets in terms of positive differences.
+
+\begin{proposition}\label{prop:equiv}
+A set $S \subset \mathbb{Z}$ is Sidon if and only if all positive differences $b-a$ with $a,b\in S$ and $a<b$ are distinct.
+\end{proposition}
+
+\begin{proof}
+Suppose $b-a = d-c > 0$ for two distinct ordered pairs $(a,b)\neq (c,d)$ in $S^2$ with $a<b$ and $c<d$. Then $b+c = d+a$. The unordered pairs (allowing repetition) $\{b,c\}$ and $\{d,a\}$ cannot coincide: having $b=d$ and $c=a$ contradicts $(a,b)\neq (c,d)$, while having $b=a$ and $c=d$ contradicts $a<b$. Thus $S$ is not Sidon.
+
+Conversely, suppose $a+b = c+d$ for two distinct unordered pairs $\{a,b\}\neq\{c,d\}$ in $S$. Order each pair internally so that $a\le b$ and $c\le d$. Since the unordered pairs differ and have equal sums, we must have $a\neq c$. Swapping the two pairs if necessary, we may assume $a<c$. Then $c-a > 0$, and $b-d = c-a > 0$ gives $d<b$. Because $a < c \le d < b$, we have $a\neq d$, so $(a,c)$ and $(d,b)$ are distinct ordered pairs producing the same positive difference (including when $c=d$, where $a<c=d<b$).
+\end{proof}
+
+For $x \in [108]$, define the point weight
+\[
+ w(x) = \max\{45-x,\,0,\,x-64\},
+\]
+which measures the distance from $x$ to the central interval $[45,64]$. For any subset $S \subseteq [108]$, write $w(S) = \sum_{x\in S} w(x)$. Since $w$ vanishes on $[45,64]$ and takes the values $1,\ldots,44$ on both $[1,44]$ and $[65,108]$, the total weight of the interval is
+\[
+ w([108]) = 2\sum_{i=1}^{44} i = 1980.
+\]
+Moreover, the reflection $\rho(x) = 109 - x$ is a bijection of $[108]$ onto itself satisfying
+\begin{equation}\label{eq:refl}
+ w(\rho(x)) = \max\{x-64,\,0,\,45-x\} = w(x)
+\end{equation}
+for all $x\in[108]$, and $\rho$ preserves Sidon sets (since $\rho(a)+\rho(b) = 218 - (a+b)$), cardinalities, and disjointness.
+
+For $U \subseteq [108]$, let $\cF(U)$ denote the family of all $12$-element Sidon subsets of $U$. Given an integer threshold $T$, define the low-weight subfamily
+\[
+ \cL(U,T) = \{S \in \cF(U) : w(S) < T\}
+\]
+and form the \emph{disjointness graph} $G(U,T)$ with vertex set $\cL(U,T)$ in which two vertices $S,S'$ are adjacent if and only if $S \cap S' = \varnothing$. Assign each vertex $S \in \cL(U,T)$ the positive weight (or \emph{saving}) $T - w(S) > 0$. Let $M(U,T)$ denote the maximum total saving $\sum_{S\in K} (T - w(S))$ over all cliques $K$ of $G(U,T)$, including the empty clique of saving~$0$.
+
+\begin{lemma}\label{lem:pack}
+For every $U \subseteq [108]$, every integer $T$, and every $k \ge 0$, any $k$ pairwise disjoint members $S_1,\ldots,S_k \in \cF(U)$ satisfy
+\[
+ \sum_{i=1}^k w(S_i) \ge kT - M(U,T).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $K = \{S_i : 1 \le i \le k \text{ and } w(S_i) < T\}$. Because the sets $S_1,\ldots,S_k$ are pairwise disjoint and nonempty, they are distinct, so $K$ is a clique (possibly empty) in $G(U,T)$. Each index $i$ with $S_i \notin K$ satisfies $T - w(S_i) \le 0$. Therefore,
+\[
+ kT - \sum_{i=1}^k w(S_i) = \sum_{i=1}^k \bigl(T - w(S_i)\bigr) \le \sum_{S\in K} \bigl(T - w(S)\bigr) \le M(U,T),
+\]
+which rearranges to the stated inequality.
+\end{proof}
+
+\begin{proof}[Proof of the equal-size assertion of Theorem~\ref{thm:main}]
+The exact enumeration in Section~\ref{sec:finite} establishes $|\cL([108],241)| = 1{,}860$ and $M([108],241) = 188$. If $[108]$ admitted a partition into nine $12$-element Sidon sets, Lemma~\ref{lem:pack} with $U=[108]$, $k=9$, and $T=241$ would force
+\[
+ w([108]) \ge 9\cdot 241 - 188 = 1981 > 1980 = w([108]),
+\]
+a contradiction.
+\end{proof}
+
+\section{Arbitrary class sizes}\label{sec:sizes}
+
+To handle unrestricted nine-class partitions of $[108]$, we first record an elementary lower bound on the span and weight of a Sidon set.
+
+\begin{lemma}\label{lem:span}
+Let $S = \{x_1 < x_2 < \cdots < x_m\} \subset \mathbb{Z}$ be a Sidon set with $m \ge 3$ elements and span $L = x_m - x_1$. Then
+\[
+ (2m-3)(m-1) \le 3L - 3.
+\]
+In particular, the span $L$ satisfies $L \ge 78, 65, 52, 41, 32, 23$ for $m = 12, 11, 10, 9, 8, 7$, respectively.
+\end{lemma}
+
+\begin{proof}
+Write $g_i = x_{i+1} - x_i$ for $1 \le i \le m-1$. By Proposition~\ref{prop:equiv}, the $m-1$ adjacent gaps $g_1,\ldots,g_{m-1}$ and the $m-2$ second-neighbor differences $g_1+g_2,\ldots,g_{m-2}+g_{m-1}$ arise from $2m-3$ distinct pairs of elements of $S$, so they are $2m-3$ distinct positive integers. Their sum is
+\[
+ \sum_{i=1}^{m-1} g_i + \sum_{i=1}^{m-2} (g_i + g_{i+1}) = 3\sum_{i=1}^{m-1} g_i - g_1 - g_{m-1} = 3L - g_1 - g_{m-1}.
+\]
+Because $m \ge 3$, the end gaps $g_1$ and $g_{m-1}$ are distinct positive integers, so $g_1 + g_{m-1} \ge 1 + 2 = 3$. Comparing with the sum of the first $2m-3$ positive integers yields
+\[
+ (2m-3)(m-1) = \sum_{r=1}^{2m-3} r \le 3L - g_1 - g_{m-1} \le 3L - 3.
+\]
+Thus $L \ge \lceil ((2m-3)(m-1)+3)/3 \rceil$. Evaluating this expression for $m = 12, 11, 10, 9, 8, 7$ gives $\lceil 234/3 \rceil = 78$, $\lceil 193/3 \rceil = 65$, $\lceil 156/3 \rceil = 52$, $\lceil 123/3 \rceil = 41$, $\lceil 94/3 \rceil = 32$, and $\lceil 69/3 \rceil = 23$.
+\end{proof}
+
+\begin{corollary}\label{cor:weights}
+For any Sidon subset $S \subseteq [108]$:
+\begin{enumerate}
+ \item if $|S| = 11$, then $w(S) \ge 72$;
+ \item if $|S| = 10$, then $w(S) \ge 46$;
+ \item if $|S| = 12$, then $w(S) \ge 105$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For any integers $a < b$, the definition of $w$ gives $w(a) \ge 45 - a$ and $w(b) \ge b - 64$, hence
+\[
+ w(a) + w(b) \ge (b - a) - 19.
+\]
+Write $S = \{x_1 < \cdots < x_m\}$. Since $w \ge 0$ everywhere, pairing nested outer elements yields:
+\begin{itemize}
+ \item for $m=11$, the three disjoint pairs $(x_1,x_{11})$, $(x_2,x_{10})$, $(x_3,x_9)$ bound Sidon subsets of sizes $11,9,7$, so Lemma~\ref{lem:span} gives $w(S) \ge (65-19) + (41-19) + (23-19) = 72$;
+ \item for $m=10$, the two disjoint pairs $(x_1,x_{10})$ and $(x_2,x_9)$ bound Sidon subsets of sizes $10,8$, giving $w(S) \ge (52-19) + (32-19) = 46$;
+ \item for $m=12$, the three disjoint pairs $(x_1,x_{12})$, $(x_2,x_{11})$, $(x_3,x_{10})$ bound Sidon subsets of sizes $12,10,8$, giving $w(S) \ge (78-19) + (52-19) + (32-19) = 105$. \qedhere
+\end{itemize}
+\end{proof}
+
+Next, the finite enumeration in Section~\ref{sec:finite} (which also agrees with the restriction to $[108]$ of the classification on $[109]$ in~\cite[Section~4.4]{RRG2026}) shows that the $13$-element Sidon subsets of $[108]$ are precisely the four sets
+\[
+\begin{aligned}
+ A &= \{1, 8, 9, 18, 22, 37, 48, 64, 70, 82, 102, 105, 107\},\\
+ B &= \{1, 3, 6, 26, 38, 44, 60, 71, 86, 90, 99, 100, 107\},\\
+ &\quad A+1,\qquad B+1,
+\end{aligned}
+\]
+where $S+1 = \{s+1 : s\in S\}$. Direct inspection gives:
+\begin{itemize}
+ \item $w(A) = w(B) = w(A+1) = w(B+1) = 321$;
+ \item the reflection $\rho(x) = 109-x$ satisfies $\rho(A) = B+1$ and $\rho(B) = A+1$;
+ \item the six pairwise intersections are $A\cap B = \{1,107\}$, $A\cap(A+1) = \{9\}$, $A\cap(B+1) = \varnothing$, $B\cap(A+1) = \{38,71\}$, $B\cap(B+1) = \{100\}$, and $(A+1)\cap(B+1) = \{2,108\}$, so $\{A,B+1\}$ is the unique disjoint pair.
+\end{itemize}
+Furthermore, $[108]$ contains no Sidon set of size $14$ or greater: any $14$-element Sidon subset would contain $\binom{14}{13} = 14$ distinct $13$-element Sidon subsets, contradicting that only four exist.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose for contradiction that $[108] = C_1 \sqcup \cdots \sqcup C_9$ is a partition into nine Sidon sets (empty classes permitted). By the preceding observation, $|C_i| \le 13$ for all $i$. Let $t$ be the number of classes of size~$13$, and let $R$ be their union. Since $\{A,B+1\}$ is the only disjoint pair of $13$-element Sidon subsets, we have $0 \le t \le 2$, and $w(R) = 321t$.
+
+The remaining $9-t$ classes have sizes $s_i \le 12$ summing to $108 - 13t$. Their nonnegative integer deficits $d_i = 12 - s_i$ satisfy
+\[
+ \sum_{i=1}^{9-t} d_i = 12(9-t) - (108 - 13t) = t \le 2.
+\]
+In particular, no empty class (which would have deficit~$12$) and no class of size at most~$9$ can appear, and at most $t$ of the $9-t$ classes have positive deficit. Hence at least $(9-t) - t = 9-2t$ of them have size~$12$.
+
+Select $k = 9-2t$ classes of size~$12$ from among these $9-t$ classes; they form $k$ pairwise disjoint members of $\cF(U)$, where $U = [108]\setminus R$. Let $L_{\mathrm{rem}}$ be the collection of the $t$ unselected classes outside $R$. Examining each value of $t \in \{0,1,2\}$:
+\begin{itemize}
+ \item If $t=0$, then $L_{\mathrm{rem}}$ is empty, with total weight $0 = 72\cdot 0$.
+ \item If $t=1$, then $L_{\mathrm{rem}}$ consists of one $11$-element Sidon set, which has weight at least $72$ by Corollary~\ref{cor:weights}.
+ \item If $t=2$, then the two classes in $L_{\mathrm{rem}}$ have sizes at most~$12$ summing to~$22$, so they have sizes either $\{11,11\}$ or $\{10,12\}$. By Corollary~\ref{cor:weights}, their total weight is at least $72 + 72 = 144$ in the $\{11,11\}$ case and at least $46 + 105 = 151 > 144$ in the $\{10,12\}$ case. (In fact, the finite enumeration in Section~\ref{sec:finite} shows that every $12$-element Sidon subset of $[108]$ alone has weight at least $201$.)
+\end{itemize}
+In all cases, the $t$ classes in $L_{\mathrm{rem}}$ contribute weight at least $72t$, so the $k$ selected $12$-element classes in $U$ have total weight at most
+\[
+ w([108]) - w(R) - 72t = 1980 - (321 + 72)t = 1980 - 393t.
+\]
+
+Because the reflection $\rho(x) = 109-x$ preserves $w$, Sidon sets, and disjointness while exchanging $A \leftrightarrow B+1$ and $B \leftrightarrow A+1$, every possible choice of $R$ is equivalent under $\rho$ to one of the four sets $\varnothing$, $A$, $B$, or $A \cup (B+1)$. Table~\ref{tab:main} collects the values of $|\cL(U,T)|$ and $M(U,T)$ computed in Section~\ref{sec:finite} for each of these four cases.
+
+\begin{table}[ht]
+\centering
+\caption{Clique-saving lower bounds versus available weight budgets for all reflection-inequivalent choices of the union $R$ of $13$-element classes ($U=[108]\setminus R$, $M = M(U,T)$).}\label{tab:main}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$R$ & $t$ & $k$ & $T$ & $|\cF(U)|$ & $|\cL(U,T)|$ & $M$ & $kT-M$ vs.\ $1980-393t$ \\
+\midrule
+$\varnothing$ & $0$ & $9$ & $241$ & $1{,}213{,}118$ & $1{,}860$ & $188$ & $1981 > 1980$ \\
+$A$ & $1$ & $7$ & $260$ & $98{,}744$ & $3{,}358$ & $215$ & $1605 > 1587$ \\
+$B$ & $1$ & $7$ & $260$ & $89{,}735$ & $3{,}460$ & $227$ & $1593 > 1587$ \\
+$A\cup(B+1)$ & $2$ & $5$ & $270$ & $2{,}594$ & $544$ & $153$ & $1197 > 1194$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By Lemma~\ref{lem:pack}, any $k$ pairwise disjoint members of $\cF(U)$ have total weight at least $kT - M(U,T)$. In every row of Table~\ref{tab:main}, this lower bound strictly exceeds the budget $1980 - 393t$, a contradiction.
+\end{proof}
+
+\section{Finite verification}\label{sec:finite}
+
+Every computational ingredient of the proof is specified by two exact finite recurrences over integers and finite sets, together with an independent graph-free verification.
+
+\subsection{Enumeration of $12$- and $13$-element Sidon subsets}
+
+Call a strictly increasing Sidon tuple $P = (p_1,\ldots,p_m)$ \emph{normalized} if $p_1 = 0$. Every $m$-element Sidon subset $S \subseteq [108]$ is uniquely expressible as $P + h = \{p_i + h : 1 \le i \le m\}$, where $P$ is a normalized Sidon tuple with last mark $x = p_m \le 107$ and $h \in \{1,\ldots,108-x\}$. Writing $D = \{b-a : a,b\in P,\, a<b\}$, start from $P=(0)$ and $D=\varnothing$ and apply the following exact depth-first recurrence:
+
+\begin{verbatim}
+extend(P, D):
+    x = last(P)
+    if length(P) == 12:
+        emit P + h for h = 1, ..., 108 - x
+    if length(P) == 13:
+        emit P + h for h = 1, ..., 108 - x
+        return
+    for y = x + 1, ..., 107:
+        E = {y - a : a in P}
+        if E and D are disjoint:
+            extend(P followed by y, D union E)
+\end{verbatim}
+
+Because the elements of $P$ are strictly increasing and smaller than $y$, the elements of $E$ are positive and pairwise distinct. By Proposition~\ref{prop:equiv}, $P$ followed by $y$ is Sidon if and only if $E \cap D = \varnothing$. Each noninitial normalized Sidon tuple has a unique predecessor obtained by deleting its last mark, so \texttt{extend} generates every normalized $12$- and $13$-mark Sidon tuple of span at most $107$ exactly once, and hence every $12$- and $13$-element Sidon subset of $[108]$ exactly once.
+
+To accelerate the search without losing exactness, suppose $|P| < 12$ and let $r = 12 - |P| \in \{1,\ldots,11\}$ be the number of remaining gaps needed to reach twelve marks. Let $u_1 < u_2 < \cdots$ enumerate the positive integers outside $D \cap [15]$. In any extension of $P$ to a normalized $12$-mark Sidon tuple in $[0,107]$, the suffix of $r+1$ marks starting at $x$ shares only the single mark $x$ with $P$; consequently, every positive difference among those $r+1$ marks avoids $D$ and therefore belongs to $\{u_1,u_2,\ldots\}$. Writing $L_{\mathrm{suf}} \le 107 - x$ for the span of this suffix, we obtain three valid lower bounds:
+\begin{equation}\label{eq:prune}
+ L_{\mathrm{suf}} \ge \max\left\{ \sum_{i=1}^r u_i,\quad u_{r(r+1)/2},\quad \left\lceil \frac{1}{3}\sum_{i=1}^{2r-1} u_i \right\rceil \right\}.
+\end{equation}
+Here the first term bounds the sum of the $r$ distinct adjacent gaps of the suffix; the second bounds the largest of its $\binom{r+1}{2} = r(r+1)/2$ distinct positive differences (which may be omitted at $r=11$); and the third bounds the sum of its $r$ adjacent gaps and $r-1$ second-neighbor differences, which are $2r-1$ distinct elements of $\{u_i\}$ summing to $3L_{\mathrm{suf}} - g_1 - g_r < 3L_{\mathrm{suf}}$ for $r \ge 3$, to $2L_{\mathrm{suf}} \le 3L_{\mathrm{suf}}$ for $r = 2$, and to $L_{\mathrm{suf}} \le 3L_{\mathrm{suf}}$ for $r = 1$. If the right-hand side of~\eqref{eq:prune} exceeds $107 - x$, the branch cannot reach twelve marks and is pruned. Moreover, after placing the next mark $y$, the remaining $r-1$ gaps are distinct elements of $\{u_i\}$, so $y \le 107 - \sum_{i=1}^{r-1} u_i$ (with the empty sum equal to~$0$ at $r=1$). Finally, because the eleven distinct positive gaps of a $12$-mark Sidon tuple in $[0,107]$ sum to at most $107$, any single gap $y-x$ is at most $107 - (1+\cdots+10) = 52$. None of these restrictions is applied when extending a $12$-mark tuple to a $13$-mark tuple.
+
+Executing this enumeration yields exactly
+\begin{itemize}
+ \item $484{,}412$ normalized $12$-mark Sidon tuples of span at most $107$, producing $1{,}213{,}118$ translated $12$-element Sidon subsets of $[108]$ (agreeing with~\cite[Section~4.6]{RRG2026});
+ \item $2$ normalized $13$-mark Sidon tuples of span at most $107$ (namely $A-1$ and $B-1$, both of span~$106$), producing the four $13$-element Sidon subsets $A, B, A+1, B+1$ of $[108]$.
+\end{itemize}
+The pruning bounds~\eqref{eq:prune} are not needed for this list. Two simpler exact enumerators give the same result: one using only self-proved optimal Golomb ruler lengths $G(1),\ldots,G(11) = 0,1,3,6,11,17,25,34,44,55,72$, and another using only the single bound that the $r$ remaining gaps are distinct positive integers outside $D$. All enumerators produce the identical sorted list of $484{,}412$ normalized $12$-mark tuples (with SHA-256 digest \texttt{1e12082b195afa23\allowbreak f728580ed51656cc\allowbreak 1ece304333495fb4\allowbreak 7d8ad6ba3da2647e} when encoded lexicographically as one byte per mark) and the identical two normalized $13$-mark tuples. Every emitted tuple also passes a direct check of all $\binom{13}{2}=78$ (respectively $\binom{14}{2}=91$) pairwise sums $a+b$ with $a \le b$, and extending the search to span $108$ reproduces all four subset counts of~\cite[Table~5]{RRG2026} ($191{,}515$, $185{,}834$, $174{,}522$, and $7{,}285$).
+
+\subsection{Exact clique enumeration}
+
+For each row of Table~\ref{tab:main}, fix a total order on the vertex set $V_0 = \cL(U,T)$, and for each vertex $S \in V_0$ let $N^-(S)$ be the set of earlier vertices disjoint from $S$. Starting from $V = V_0$, clique size $d=0$, and total saving $z=0$, execute the unpruned recursion:
+
+\begin{verbatim}
+visit(V, d, z):
+    record z at size d
+    for each S in V:
+        visit(V intersect N^-(S), d + 1, z + T - w(S))
+\end{verbatim}
+
+Every nonempty clique $K$ of $G(U,T)$ has a unique greatest vertex $S$ in the chosen order, and $K \setminus \{S\}$ is a clique contained in $N^-(S)$. By induction on $|K|$, the recursion visits every clique of $G(U,T)$ exactly once (in strictly decreasing vertex order), without any pruning.
+
+Table~\ref{tab:cliques} gives the maximum saving recorded at each clique size $d$ (with a dash indicating that no clique of size~$d$ exists; no clique of size $7$ or greater exists in any case), and Table~\ref{tab:counts} records the exact number of cliques of each size~$d$. Direct computation on the reflected cases $R = A+1$ and $R = B+1$ produces the exact same tables as $R = B$ and $R = A$, respectively, and an independent branch-and-bound maximization using direct $128$-bit point masks agrees on every value of $M(U,T)$.
+
+\begin{table}[ht]
+\centering
+\caption{Maximum total clique saving by clique size $d$ in $G([108]\setminus R, T)$.}\label{tab:cliques}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$R \setminus d$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ \\
+\midrule
+$\varnothing$ ($T=241$) & $0$ & $40$ & $80$ & $119$ & $157$ & $188$ & $177$ \\
+$A$ ($T=260$) & $0$ & $58$ & $115$ & $170$ & $206$ & $215$ & -- \\
+$B$ ($T=260$) & $0$ & $59$ & $116$ & $173$ & $214$ & $227$ & $190$ \\
+$A\cup(B+1)$ ($T=270$) & $0$ & $66$ & $130$ & $153$ & $82$ & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exact number of cliques of size $d$ in $G([108]\setminus R, T)$.}\label{tab:counts}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$R \setminus d$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ \\
+\midrule
+$\varnothing$ & $1$ & $1{,}860$ & $362{,}938$ & $7{,}948{,}286$ & $16{,}397{,}178$ & $2{,}256{,}318$ & $11{,}718$ \\
+$A$ & $1$ & $3{,}358$ & $776{,}359$ & $10{,}773{,}806$ & $5{,}172{,}859$ & $29{,}025$ & $0$ \\
+$B$ & $1$ & $3{,}460$ & $819{,}700$ & $11{,}629{,}892$ & $5{,}735{,}193$ & $34{,}317$ & $1$ \\
+$A\cup(B+1)$ & $1$ & $544$ & $7{,}661$ & $1{,}100$ & $1$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For concreteness, the maximum saving $M([108],241) = 188$ is attained by the five pairwise disjoint $12$-element Sidon subsets of $[108]$
+\[
+\begin{aligned}
+ S_1 &= \{10,17,23,33,38,62,63,65,74,82,96,100\} && (w=201,\ \text{saving } 40),\\
+ S_2 &= \{3,4,18,28,48,55,61,64,66,83,87,95\} && (w=202,\ \text{saving } 39),\\
+ S_3 &= \{12,20,24,41,43,46,52,59,79,89,103,104\} && (w=204,\ \text{saving } 37),\\
+ S_4 &= \{2,13,16,32,36,58,60,67,68,73,85,106\} && (w=205,\ \text{saving } 36),\\
+ S_5 &= \{8,22,34,40,44,51,53,78,81,86,101,102\} && (w=205,\ \text{saving } 36).
+\end{aligned}
+\]
+Note also that at the slightly lower threshold $T=240$, these same five sets achieve a saving of $183$ against a required saving of $9\cdot 240 - 1980 = 180$, showing why $T=241$ is the smallest threshold at which Lemma~\ref{lem:pack} closes the equal-size case for this weight function.
+
+\subsection{Independent verification by ordered-prefix search}
+
+As a completely separate check that uses neither a threshold $T$ nor a clique graph, order all members of $\cF(U)$ by nondecreasing weight $w(S)$ (with ties broken lexicographically). Any family of $k$ pairwise disjoint members of $\cF(U)$ of total weight at most $B$ can be listed in increasing index order; if $r \ge 1$ sets remain to be chosen with remaining budget $B_{\mathrm{rem}}$, the earliest remaining set must have weight at most $\lfloor B_{\mathrm{rem}}/r \rfloor$. Recursively extending prefixes while enforcing disjointness and this exact averaging bound visits every feasible $k$-tuple of total weight at most $B$.
+
+Running this search with the budgets $B = 1980 - 393t$ yields zero completions of length $k$ in every case:
+\begin{itemize}
+ \item $R = \varnothing$ ($k=9$, $B=1980$): the prefix counts for lengths $0$ through $9$ are
+ \[
+  1,\; 266,\; 9{,}252,\; 44{,}728,\; 27{,}197,\; 1{,}732,\; 6,\; 0,\; 0,\; 0;
+ \]
+ \item $R = A$ and $R = B+1$ ($k=7$, $B=1587$): prefix counts $1, 78, 761, 917, 110, 2, 0, 0$;
+ \item $R = B$ and $R = A+1$ ($k=7$, $B=1587$): prefix counts $1, 81, 804, 1{,}009, 141, 3, 0, 0$;
+ \item $R = A\cup(B+1)$ ($k=5$, $B=1194$): prefix counts $1, 20, 72, 10, 0, 0$.
+\end{itemize}
+Thus both the clique-saving method and the direct ordered-prefix exact cover exclude every case of Theorem~\ref{thm:main}.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Determine $\mathrm{SR}(9)$. By Corollary~\ref{cor:bounds} it lies in $\{103,\ldots,108\}$. Since $\mathrm{SR}(9)\le 107$ exactly when $[107]$ admits no partition into nine Sidon sets, the next case is $[107]$. The argument of Sections~\ref{sec:clique} and~\ref{sec:sizes} is tuned to $[108]$: the weight $w$, the threshold $T=241$ and the classification of $13$-element Sidon subsets are all specific to that interval, and we do not know whether some point weight together with the clique-saving bound excludes nine Sidon sets partitioning $[107]$.
+\item Does $[103]$ admit a partition into nine Sidon sets? An explicit partition would give $\mathrm{SR}(9)\ge 104$.
+\item Determine $H(9,12)$, which by Corollary~\ref{cor:bounds} lies between $109$ and $115$.
+\item Determine $\tau(12)$, which by Corollary~\ref{cor:bounds} is $10$ or $11$.
+\item Give a proof of $\mathrm{SR}(8)=83$ independent of the computer-assisted argument in~\cite{Stevens2026}.
+\item Roldán-Pensado, Raggi, and Garibay~\cite{RRG2026} give bounds on $\mathrm{SR}(k)$ for $8\le k\le 20$. For which of these $k$ does a piecewise-linear point weight combined with the clique-saving bound of Lemma~\ref{lem:pack} improve the upper bound?
+\end{enumerate}
+
+\section*{Code and data availability}
+The enumeration and clique programs, the ordered-prefix search, the independent programs and their logs are in the directories \texttt{check/} and \texttt{check/independent/} of \url{https://github.com/yspennstate/nine-sidon-sets-do-not-partition-1-108}. The Math Brain store used in this work is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic), Codex (OpenAI) and Gemini (Google), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which Problem~2 of Rold\'an-Pensado, Raggi, and Garibay~\cite[Section~7]{RRG2026} on nine-class Sidon partitions of $[108]$ was taken. Results known before this work are those of Rold\'an-Pensado, Raggi, and Garibay~\cite{RRG2026} and the earlier literature on Sidon--Ramsey numbers and disjoint Golomb rulers~\cite{EP2026,XFL2014}, as cited; the nonexistence of nine-class Sidon partitions of $[108]$ (both equal-size and arbitrary-size) and the resulting bounds $\SR(9)\le 108$, $H(9,12)\ge 109$, and $\tau(12)\ge 10$ are proved here. OpenAI Codex agents proposed the weight function and the clique-saving reduction, wrote the enumeration programs and ran the first finite verification, including the ordered-prefix search. A Google Gemini agent audited the proof and the programs line by line and wrote the manuscript. A second Google Gemini agent, working separately, audited the proof again and repeated the finite computations with its own programs. A Claude agent (Claude Opus~5.5, Anthropic) wrote its own programs from the definitions in Sections~\ref{sec:clique} and~\ref{sec:sizes}, without the original ones, and recomputed the numbers of low-weight twelve-element Sidon sets and the maximum clique savings in Table~\ref{tab:main}, and the four thirteen-element Sidon sets. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{ErdosTuran1941}
+P. Erd\H{o}s and P. Tur\'an,
+\emph{On a problem of Sidon in additive number theory, and on some related problems},
+J. London Math. Soc. \textbf{s1-16} (1941), no.~4, 212--215.
+\href{https://doi.org/10.1112/jlms/s1-16.4.212}{doi:10.1112/jlms/s1-16.4.212}
+
+\bibitem{EMRS2024}
+M. A. Espinosa-Garc\'\i a, A. Montejano, E. Rold\'an-Pensado, and J. D. Su\'arez,
+\emph{Sidon--Ramsey and $B_h$--Ramsey numbers},
+Bol. Soc. Mat. Mex. \textbf{30} (2024), no.~3, 104.
+\href{https://doi.org/10.1007/s40590-024-00676-7}{doi:10.1007/s40590-024-00676-7},
+arXiv:2111.08076.
+
+\bibitem{EP2026}
+M. A. Espinosa-Garc\'\i a and D. Pellicer,
+\emph{Update on Sidon--Ramsey numbers},
+Discrete Appl. Math. \textbf{378} (2026), 120--124.
+\href{https://doi.org/10.1016/j.dam.2025.07.002}{doi:10.1016/j.dam.2025.07.002},
+arXiv:2309.08553.
+
+\bibitem{LLXX2013}
+M. Liang, X. Li, B. Xiu, and X. Xu,
+\emph{On Sidon--Ramsey numbers},
+J. Comput. Theor. Nanosci. \textbf{10} (2013), no.~4, 884--887.
+\href{https://doi.org/10.1166/jctn.2013.2784}{doi:10.1166/jctn.2013.2784}
+
+\bibitem{RRG2026}
+E. Rold\'an-Pensado, M. Raggi, and T. Garibay,
+\emph{Bounds for Sidon--Ramsey and van der Waerden numbers},
+preprint, arXiv:2611.41715v2 (2026).
+
+\bibitem{Stevens2026}
+GitHub user \texttt{scottstevens},
+\emph{The eighth Sidon--Ramsey number is 83}, pull request~\#1 to the repository \texttt{mraggi/sidon-ramsey-verification}, 14 December 2026,
+\url{https://github.com/mraggi/sidon-ramsey-verification/pull/1}.
+
+\bibitem{Shearer1998}
+J. B. Shearer,
+\emph{Some new disjoint Golomb rulers},
+IEEE Trans. Inform. Theory \textbf{44} (1998), no.~7, 3151--3153.
+\href{https://doi.org/10.1109/18.737546}{doi:10.1109/18.737546}
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework},
+public software repository, \url{https://github.com/yspennstate/brain-framework-public} (2026).
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain},
+public software repository, \url{https://github.com/yspennstate/math-brain-public} (2026).
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{Sidon1932}
+S. Sidon,
+\emph{Ein Satz \"uber trigonometrische Polynome und seine Anwendung in der Theorie der Fourier-Reihen},
+Math. Ann. \textbf{106} (1932), no.~1, 536--539.
+\href{https://doi.org/10.1007/BF01455900}{doi:10.1007/BF01455900}
+
+\bibitem{XFL2014}
+B. Xiu, C. Fan, and M. Liang,
+\emph{On disjoint Golomb rulers},
+preprint, arXiv:1405.4535v1 (2014).
+
+\bibitem{XLL2018}
+X. Xu, M. Liang, and H. Luo,
+\emph{Ramsey Theory: Unsolved Problems and Results},
+De Gruyter, Berlin, 2018.
+\href{https://doi.org/10.1515/9783110576702}{doi:10.1515/9783110576702}
+
+\bibitem{XXFL2024}
+X. Xu, B. Xiu, C. Fan, and M. Liang,
+\emph{Some constructive results on disjoint Golomb rulers},
+preprint, arXiv:2409.14409v1 (2024).
+
+\end{thebibliography}
+
+\end{document}

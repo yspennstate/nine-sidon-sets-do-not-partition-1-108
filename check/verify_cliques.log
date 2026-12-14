@@ -1,0 +1,155 @@
+w([108]) = 1980 (expected 1980)
+Proved optimal Golomb ruler spans G(k) for k=1..11:
+  G(1) = 0
+  G(2) = 1
+  G(3) = 3
+  G(4) = 6
+  G(5) = 11
+  G(6) = 17
+  G(7) = 25
+  G(8) = 34
+  G(9) = 44
+  G(10) = 55
+  G(11) = 72
+
+--- [108] Enumeration Results ---
+Normalized 12-mark tuples (span <= 107): 484412
+Normalized 13-mark tuples (span <= 107): 2
+Translated 12-element Sidon subsets of [108]: 1213118
+SHA-256 of sorted 12-mark tuples: 1e12082b195afa23f728580ed51656cc1ece304333495fb47d8ad6ba3da2647e
+CHECK.md SHA-256 reference:       1e12082b195afa23f728580ed51656cc1ece304333495fb47d8ad6ba3da2647e
+  13-set (w=321): {1,3,6,26,38,44,60,71,86,90,99,100,107}
+  13-set (w=321): {2,4,7,27,39,45,61,72,87,91,100,101,108}
+  13-set (w=321): {1,8,9,18,22,37,48,64,70,82,102,105,107}
+  13-set (w=321): {2,9,10,19,23,38,49,65,71,83,103,106,108}
+Total translated 13-element Sidon subsets of [108]: 4
+Pairwise intersections among 13-sets in [108]:
+  (0,1): size=1 {100}
+  (0,2): size=2 {1,107}
+  (0,3): size=2 {38,71}
+  (1,2): size=0 {}
+  (1,3): size=2 {2,108}
+  (2,3): size=1 {9}
+
+--- Cross-check with arXiv:2611.41715v2 Table 5 on [109] ---
+Normalized 13-mark tuples (span <= 108): 2 (expected 2)
+|S(A0)|     = 191515 (RRG Table 5: 191515)
+|S(A1)|     = 185834 (RRG Table 5: 185834)
+|S(A2)|     = 174522 (RRG Table 5: 174522)
+|S(A0uB1)|  = 7285 (RRG Table 5: 7285)
+
+--- Exact Clique Verification for [108] ---
+
+Case R = empty (k=9, T=241, t=0):
+  |F(U)| = 1213118, min w(S) in F(U) = 201
+  |L(U, T)| = 1860
+  M(U, T) [unpruned] = 188 | [independent BnB] = 188
+  kT - M = 1981 vs budget = 1980 (gap = 1)
+  By size d:
+    d=0: count=1, max_saving=0
+    d=1: count=1860, max_saving=40
+    d=2: count=362938, max_saving=80
+    d=3: count=7948286, max_saving=119
+    d=4: count=16397178, max_saving=157
+    d=5: count=2256318, max_saving=188
+    d=6: count=11718, max_saving=177
+  Witness clique achieving M=188 (d=5):
+    w=205 (sav=36): {8,22,34,40,44,51,53,78,81,86,101,102}
+    w=205 (sav=36): {2,13,16,32,36,58,60,67,68,73,85,106}
+    w=204 (sav=37): {12,20,24,41,43,46,52,59,79,89,103,104}
+    w=201 (sav=40): {10,17,23,33,38,62,63,65,74,82,96,100}
+    w=202 (sav=39): {3,4,18,28,48,55,61,64,66,83,87,95}
+
+Case R = A (k=7, T=260, t=1):
+  |F(U)| = 98744, min w(S) in F(U) = 202
+  |L(U, T)| = 3358
+  M(U, T) [unpruned] = 215 | [independent BnB] = 215
+  kT - M = 1605 vs budget = 1587 (gap = 18)
+  By size d:
+    d=0: count=1, max_saving=0
+    d=1: count=3358, max_saving=58
+    d=2: count=776359, max_saving=115
+    d=3: count=10773806, max_saving=170
+    d=4: count=5172859, max_saving=206
+    d=5: count=29025, max_saving=215
+  Witness clique achieving M=215 (d=5):
+    w=203 (sav=57): {4,25,27,35,44,49,55,62,87,88,91,103}
+    w=213 (sav=47): {7,15,19,36,38,41,47,54,74,84,98,99}
+    w=244 (sav=16): {3,6,11,33,52,59,61,72,73,90,96,106}
+    w=203 (sav=57): {10,12,16,34,39,50,53,65,78,85,86,95}
+    w=222 (sav=38): {13,14,20,30,42,63,66,68,77,81,100,108}
+
+Case R = B (k=7, T=260, t=1):
+  |F(U)| = 89735, min w(S) in F(U) = 201
+  |L(U, T)| = 3460
+  M(U, T) [unpruned] = 227 | [independent BnB] = 227
+  kT - M = 1593 vs budget = 1587 (gap = 6)
+  By size d:
+    d=0: count=1, max_saving=0
+    d=1: count=3460, max_saving=59
+    d=2: count=819700, max_saving=116
+    d=3: count=11629892, max_saving=173
+    d=4: count=5735193, max_saving=214
+    d=5: count=34317, max_saving=227
+    d=6: count=1, max_saving=190
+  Witness clique achieving M=227 (d=5):
+    w=213 (sav=47): {5,24,30,35,39,57,70,77,78,80,94,106}
+    w=205 (sav=55): {14,18,32,40,49,51,52,76,81,91,97,104}
+    w=241 (sav=19): {2,4,22,36,37,46,67,73,84,89,92,96}
+    w=205 (sav=55): {7,8,23,28,31,56,58,65,69,75,87,101}
+    w=209 (sav=51): {10,11,19,29,34,41,62,66,68,79,82,108}
+
+Case R = A+1 (k=7, T=260, t=1):
+  |F(U)| = 89735, min w(S) in F(U) = 201
+  |L(U, T)| = 3460
+  M(U, T) [unpruned] = 227 | [independent BnB] = 227
+  kT - M = 1593 vs budget = 1587 (gap = 6)
+  By size d:
+    d=0: count=1, max_saving=0
+    d=1: count=3460, max_saving=59
+    d=2: count=819700, max_saving=116
+    d=3: count=11629892, max_saving=173
+    d=4: count=5735193, max_saving=214
+    d=5: count=34317, max_saving=227
+    d=6: count=1, max_saving=190
+  Witness clique achieving M=227 (d=5):
+    w=209 (sav=51): {1,27,30,41,43,47,68,75,80,90,98,99}
+    w=205 (sav=55): {8,22,34,40,44,51,53,78,81,86,101,102}
+    w=213 (sav=47): {3,15,29,31,32,39,52,70,74,79,85,104}
+    w=205 (sav=55): {5,12,18,28,33,57,58,60,69,77,91,95}
+    w=241 (sav=19): {13,17,20,25,36,42,63,72,73,87,105,107}
+
+Case R = B+1 (k=7, T=260, t=1):
+  |F(U)| = 98744, min w(S) in F(U) = 202
+  |L(U, T)| = 3358
+  M(U, T) [unpruned] = 215 | [independent BnB] = 215
+  kT - M = 1605 vs budget = 1587 (gap = 18)
+  By size d:
+    d=0: count=1, max_saving=0
+    d=1: count=3358, max_saving=58
+    d=2: count=776359, max_saving=115
+    d=3: count=10773806, max_saving=170
+    d=4: count=5172859, max_saving=206
+    d=5: count=29025, max_saving=215
+  Witness clique achieving M=215 (d=5):
+    w=203 (sav=57): {6,18,21,22,47,54,60,65,74,82,84,105}
+    w=244 (sav=16): {3,13,19,36,37,48,50,57,76,98,103,106}
+    w=203 (sav=57): {14,23,24,31,44,56,59,70,75,93,97,99}
+    w=222 (sav=38): {1,9,28,32,41,43,46,67,79,89,95,96}
+    w=213 (sav=47): {10,11,25,35,55,62,68,71,73,90,94,102}
+
+Case R = A u (B+1) (k=5, T=270, t=2):
+  |F(U)| = 2594, min w(S) in F(U) = 204
+  |L(U, T)| = 544
+  M(U, T) [unpruned] = 153 | [independent BnB] = 153
+  kT - M = 1197 vs budget = 1194 (gap = 3)
+  By size d:
+    d=0: count=1, max_saving=0
+    d=1: count=544, max_saving=66
+    d=2: count=7661, max_saving=130
+    d=3: count=1100, max_saving=153
+    d=4: count=1, max_saving=82
+  Witness clique achieving M=153 (d=3):
+    w=247 (sav=23): {3,13,31,40,55,60,62,81,94,95,98,106}
+    w=204 (sav=66): {12,20,24,41,43,46,52,59,79,89,103,104}
+    w=206 (sav=64): {5,6,21,26,29,54,56,63,67,73,85,99}

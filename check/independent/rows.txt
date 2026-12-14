@@ -1,0 +1,3 @@
+T=260 sets=3358 positive_saving=3358 min_w=202 disjoint_pairs=776359 M=215 nodes=777567 9T-M=2125
+T=260 sets=3460 positive_saving=3460 min_w=201 disjoint_pairs=819700 M=227 nodes=807320 9T-M=2113
+T=270 sets=544 positive_saving=544 min_w=204 disjoint_pairs=7661 M=153 nodes=1748 9T-M=2277
